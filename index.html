@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>基金分析工具</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div id="app">
+    <header class="header">
+      <div class="search-bar">
+        <div class="search-input-wrap">
+          <span class="search-icon">&#x1F50D;</span>
+          <input type="text" id="searchInput" class="search-input" placeholder="搜基金代码/名称" autocomplete="off" />
+          <button class="clear-btn" id="clearBtn" style="display:none">&times;</button>
+        </div>
+        <button class="cancel-btn" id="cancelSearchBtn" style="display:none">取消</button>
+      </div>
+    </header>
+
+    <!-- 行情 Tab -->
+    <main class="tab-content active" id="tabMarket">
+      <div class="index-strip" id="indexStrip">
+        <div class="index-item skeleton-index"><span>--</span><small>--</small></div>
+      </div>
+      <div class="section">
+        <div class="section-header"><h2>热门板块</h2></div>
+        <div class="category-grid" id="categoryGrid">
+          <span class="cat-tag" data-kw="白酒">白酒</span>
+          <span class="cat-tag" data-kw="半导体">半导体</span>
+          <span class="cat-tag" data-kw="新能源">新能源</span>
+          <span class="cat-tag" data-kw="医药">医药</span>
+          <span class="cat-tag" data-kw="军工">军工</span>
+          <span class="cat-tag" data-kw="人工智能">AI</span>
+          <span class="cat-tag" data-kw="红利">红利</span>
+          <span class="cat-tag" data-kw="黄金">黄金</span>
+          <span class="cat-tag" data-kw="纳斯达克">纳指</span>
+          <span class="cat-tag" data-kw="债券">债券</span>
+          <span class="cat-tag" data-kw="恒生">恒生</span>
+          <span class="cat-tag" data-kw="消费">消费</span>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-header"><h2>热门基金</h2></div>
+        <div class="fund-list" id="hotFundList"><div class="loading">加载中...</div></div>
+      </div>
+    </main>
+
+    <!-- 自选 Tab -->
+    <main class="tab-content" id="tabMyFunds">
+      <div class="myfunds-empty" id="myFundsEmpty">
+        <div class="empty-icon">&#9734;</div>
+        <div class="empty-text">暂无自选基金</div>
+        <div class="empty-sub">在详情页点击星标即可添加</div>
+      </div>
+      <div class="fund-list" id="myFundList"></div>
+      <div class="myfunds-bar" id="myFundsBar" style="display:none">
+        <button class="text-btn" id="editMyFundsBtn">编辑</button>
+        <span class="text-muted" id="myFundsCount"></span>
+      </div>
+    </main>
+
+    <!-- 大盘 Tab -->
+    <main class="tab-content" id="tabFlow">
+      <div class="section">
+        <div class="section-header"><h2>上证资金</h2><span class="time-tag" id="flowTime">--</span></div>
+        <div class="flow-summary" id="flowSummary">
+          <div class="flow-main">
+            <span class="flow-label">主力净额</span>
+            <span class="flow-value" id="flowMainNet">--</span>
+          </div>
+          <div class="flow-bars" id="flowBars"></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-header"><h2>北向资金</h2></div>
+        <div class="north-grid" id="northGrid">
+          <div class="north-item"><span class="north-label">沪股通</span><span class="north-value">--</span></div>
+          <div class="north-item"><span class="north-label">深股通</span><span class="north-value">--</span></div>
+          <div class="north-item"><span class="north-label">港股通沪</span><span class="north-value">--</span></div>
+          <div class="north-item"><span class="north-label">港股通深</span><span class="north-value">--</span></div>
+        </div>
+      </div>
+      <div class="section">
+        <div class="section-header"><h2>板块资金流向</h2><span class="time-tag" id="sectorTime">--</span></div>
+        <div class="sector-list" id="sectorList">
+          <div class="loading">加载中...</div>
+        </div>
+      </div>
+    </main>
+
+    <!-- 搜索结果页 -->
+    <main class="tab-content" id="tabSearch" style="padding-top:8px">
+      <div class="fund-list" id="searchResultList"></div>
+    </main>
+
+    <!-- 详情页 -->
+    <main class="tab-content" id="tabDetail">
+      <div class="detail-card" id="detailCard"></div>
+    </main>
+
+    <!-- 底部导航 -->
+    <nav class="tab-bar">
+      <div class="tab-item active" data-tab="market">
+        <span class="tab-icon">&#x1F4C8;</span>
+        <span class="tab-label">行情</span>
+      </div>
+      <div class="tab-item" data-tab="myfunds">
+        <span class="tab-icon">&#9733;</span>
+        <span class="tab-label">自选</span>
+      </div>
+      <div class="tab-item" data-tab="flow">
+        <span class="tab-icon">&#x1F4CA;</span>
+        <span class="tab-label">大盘</span>
+      </div>
+    </nav>
+
+    <div class="toast" id="toast"></div>
+  </div>
+
+  <script src="/script.js"></script>
+</body>
+</html>
